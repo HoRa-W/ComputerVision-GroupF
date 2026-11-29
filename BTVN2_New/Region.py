@@ -50,6 +50,24 @@ def is_label(img, q):
         return False
     return True
 
+
+def mean_vung(img, p, vung_so : int):
+    if vung_so == 4:
+        location = lan_can_4(p)
+        sum = 0
+        for y, x in location:
+            sum += img[y, x]
+        
+        return int(sum/4)
+    
+    if vung_so == 8:
+        location = lan_can_8(p)
+        sum = 0
+        for y, x in location:
+            sum += img[y, x]
+        
+        return int(sum/8)
+
 def region_growing_classic(img, seeds, T, order="stack"):
     """
     Region growing cổ điển, một hoặc nhiều hạt giống.
@@ -83,23 +101,6 @@ def region_growing_classic(img, seeds, T, order="stack"):
                     stack.append(q) 
 
     return label
-
-def mean_vung(img, p, vung_so : int):
-    if vung_so == 4:
-        location = lan_can_4(p)
-        sum = 0
-        for y, x in location:
-            sum += img[y, x]
-        
-        return int(sum/4)
-    
-    if vung_so == 8:
-        location = lan_can_8(p)
-        sum = 0
-        for y, x in location:
-            sum += img[y, x]
-        
-        return int(sum/8)
 
 """
 def find_minimum_delta(img, pixel, connectivity, label_map):
